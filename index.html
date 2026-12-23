@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content =
+        savedScheme === "light" || savedScheme === "dark" ? savedScheme : "light dark";
+    } catch (e) {}
+  </script>
+  <title>KPSS İlan Bülteni — Güncel Kamu Personel Alım İlanları</title>
+  <meta name="description" content="Kariyer Kapısı, Yerel Yönetimler (ÇŞB), ÖSYM, Resmî Gazete ve İŞKUR kaynaklarındaki güncel KPSS ve kamu personel alım ilanlarını tek ekranda takip edin.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 9h14v3H9zm0 6h14v3H9zm0 6h9v3H9z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Ana içeriğe atla</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="masthead">
+          <div class="masthead-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"></path>
+              <path d="M2 19.5h20"></path>
+              <path d="M8 7.5h8"></path>
+              <path d="M8 11.5h8"></path>
+              <path d="M8 15.5h5"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 id="main-heading" tabindex="-1">KPSS İlan Bülteni</h1>
+            <p class="masthead-sub" id="last-updated">İlan verileri yükleniyor…</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="open-settings-btn" class="btn-secondary" aria-haspopup="dialog" aria-controls="settings-dialog">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Kaynaklar &amp; Ayarlar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="summary-strip" aria-label="Bülten özeti">
+        <dl class="summary-list">
+          <div class="summary-item">
+            <dt>Aktif İlan</dt>
+            <dd id="stat-total">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Son 3 Gün</dt>
+            <dd id="stat-new">—</dd>
+          </div>
+          <div class="summary-item summary-item-urgent">
+            <dt>Son Günler</dt>
+            <dd id="stat-urgent">—</dd>
+          </div>
+          <div class="summary-item summary-item-official">
+            <dt>Resmî Bağlantı</dt>
+            <dd id="stat-official">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <search class="controls-section">
+        <form id="filter-form" class="controls-form" action="#">
+          <div class="search-sort-row">
+            <div class="field-group field-search">
+              <label for="search-input" class="visually-hidden">Kurum, kadro veya ilan ara</label>
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="search-input" type="search" placeholder="Kurum, kadro veya ilan ara…" autocomplete="off">
+              <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Aramayı temizle" hidden>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="field-group field-sort">
+              <label for="sort-select" class="sort-label">Sırala</label>
+              <select id="sort-select">
+                <option value="newest">En Yeni</option>
+                <option value="deadline">Son Başvuru En Yakın</option>
+                <option value="quota">Kontenjan En Yüksek</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="quick-views">
+            <legend class="visually-hidden">Hızlı görünüm filtreleri</legend>
+            <div class="chip-scroller" id="view-chips">
+              <button type="button" class="chip chip-view" data-view="all" aria-pressed="true">Tümü</button>
+              <button type="button" class="chip chip-view" data-view="new" aria-pressed="false">Yeni</button>
+              <button type="button" class="chip chip-view" data-view="urgent" aria-pressed="false">Son Günler</button>
+              <button type="button" class="chip chip-view" data-view="official" aria-pressed="false">Yalnızca Resmî</button>
+              <button type="button" class="chip chip-view" data-view="saved" aria-pressed="false">Kaydedilenler <span id="saved-count" class="chip-count">0</span></button>
+              <button type="button" class="chip chip-view" data-view="unread" aria-pressed="false">Okunmamışlar</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="category-filters">
+            <legend class="visually-hidden">Kategoriye göre filtrele</legend>
+            <div class="chip-scroller" id="category-chips"></div>
+          </fieldset>
+        </form>
+      </search>
+
+      <div class="results-bar">
+        <p id="results-count" class="results-count" aria-live="polite" aria-atomic="true">İlanlar hazırlanıyor…</p>
+        <button type="button" id="reset-filters-btn" class="link-button" hidden>Filtreleri sıfırla</button>
+      </div>
+
+      <section aria-label="İlan listesi">
+        <ul id="listings" class="listings-grid" role="list"></ul>
+        <div id="error-state" class="state-box" hidden>
+          <h2>İlan verisi okunamadı</h2>
+          <p id="error-message"><code>data/ilanlar.json</code> dosyasına ulaşılamadı.</p>
+          <button type="button" id="retry-load-btn" class="btn-secondary">Tekrar dene</button>
+        </div>
+        <div id="empty-state" class="state-box" hidden>
+          <h2>Eşleşen ilan bulunamadı</h2>
+          <p>Arama metnini kısaltabilir veya aktif filtreleri temizleyebilirsiniz.</p>
+          <button type="button" id="empty-reset-btn" class="btn-secondary">Tüm ilanları göster</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        İlanlar her 2 saatte bir <strong>GitHub Actions</strong> üzerinden otomatik taranır. Başvuru öncesi ilgili kurumun resmî duyurusunu doğrulamanız önerilir.
+      </p>
+      <p class="footer-meta" id="footer-sources"></p>
+    </footer>
+  </div>
+
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">Kaynaklar ve Ayarlar</h2>
+      <button type="button" id="close-settings-btn" class="icon-close-btn" aria-label="Pencereyi kapat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <section class="dialog-section">
+        <h3>Görünüm Teması</h3>
+        <div class="theme-options" role="radiogroup" aria-label="Renk teması seçimi">
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="system">
+            <span id="theme-system-label">Sistem</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="light">
+            <span>Açık</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme-choice" value="dark">
+            <span>Koyu</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="dialog-section">
+        <h3>Veri Kaynakları Durumu</h3>
+        <div class="table-wrap">
+          <table class="source-table">
+            <caption class="visually-hidden">Son taramadaki kaynak durumları</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kaynak</th>
+                <th scope="col">Tür</th>
+                <th scope="col">Durum</th>
+                <th scope="col">İlan</th>
+              </tr>
+            </thead>
+            <tbody id="source-status-body">
+              <tr><td colspan="4">Veri yüklenmedi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dialog-note">
+          <code>kamuilan.sbb.gov.tr</code> yurt dışı sunucu IP'lerini (GitHub Actions) <code>403</code> ile engellediği için bulut taramasında nazikçe atlanır; betiği kendi bilgisayarınızdan (TR IP) çalıştırırsanız otomatik dahil edilir.
+        </p>
+      </section>
+
+      <section class="dialog-section">
+        <h3>Telegram Bildirim Kurulumu</h3>
+        <ol class="setup-steps">
+          <li>Telegram'da <code>@BotFather</code> ile <code>/newbot</code> gönderip bot token alın.</li>
+          <li>Botunuza bir mesaj atıp <code>getUpdates</code> çıktısından <code>chat_id</code> değerinizi öğrenin.</li>
+          <li>GitHub deposunda <strong>Settings → Secrets and variables → Actions</strong> altına <code>TELEGRAM_BOT_TOKEN</code> ve <code>TELEGRAM_CHAT_ID</code> ekleyin.</li>
+          <li>İsteğe bağlı olarak <code>TELEGRAM_FILTRE</code> ekleyerek (örn: <code>lisans, p3, zabıta</code>) bildirimleri daraltabilirsiniz.</li>
+        </ol>
+      </section>
+
+      <section class="dialog-section dialog-section-danger">
+        <h3>Kişisel Tarayıcı Verileri</h3>
+        <p class="dialog-note">Kaydedilen ve incelendi olarak işaretlenen ilanlar yalnızca bu tarayıcıda (<code>localStorage</code>) saklanır.</p>
+        <div class="danger-actions">
+          <button type="button" id="clear-saved-btn" class="btn-secondary">Kaydedilenleri temizle</button>
+          <button type="button" id="clear-read-btn" class="btn-secondary">İncelendi işaretlerini temizle</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" class="btn-primary">Kapat</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

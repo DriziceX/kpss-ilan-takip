@@ -1,0 +1,77 @@
+name: KPSS İlan Tarama
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: "Yalnızca Telegram test bildirimi gönder"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kpss-ilan-tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Istanbul
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      TELEGRAM_FILTRE: ${{ vars.TELEGRAM_FILTRE }}
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Telegram test bildirimi gönder
+        if: ${{ inputs.test_telegram == true }}
+        run: python3 -m scraper.main --test-telegram
+
+      - name: Birim testlerini çalıştır
+        if: ${{ inputs.test_telegram != true }}
+        run: python3 -m unittest discover -s tests -v
+
+      - name: İlanları tara ve bildir
+        if: ${{ inputs.test_telegram != true }}
+        run: python3 -m scraper.main
+
+      - name: Veri dosyasını doğrula
+        if: ${{ inputs.test_telegram != true }}
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          with open("data/ilanlar.json", encoding="utf-8") as f:
+              data = json.load(f)
+          count = len(data.get("ilanlar", []))
+          print(f"Doğrulandı: {count} ilan mevcut ({data.get('guncelleme')})")
+          if count == 0:
+              sys.exit("data/ilanlar.json boş; değişiklik kaydedilmiyor.")
+          EOF
+
+      - name: Güncel ilan verisini kaydet
+        if: ${{ inputs.test_telegram != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ilanlar.json data/gorulen.json
+          if git diff --cached --quiet; then
+            echo "Veride değişiklik yok, commit atlandı."
+            exit 0
+          fi
+          git commit -m "İlanlar güncellendi [skip ci]"
+          git push
