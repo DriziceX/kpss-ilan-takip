@@ -1,4 +1,4 @@
-"""Main runner for fetching KPSS announcements, updating JSON data, and notifying Telegram."""
+"""Main runner for fetching KPSS announcements, updating JSON data, and notifying Telegram / ntfy.sh."""
 
 from __future__ import annotations
 
@@ -10,6 +10,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from scraper.ntfy_notifier import (
+    DEFAULT_NTFY_SERVER,
+    format_ntfy_messages,
+    format_ntfy_welcome,
+    send_ntfy_message,
+    send_ntfy_test,
+)
 from scraper.sources import (
     fetch_csb_yerel,
     fetch_kadro_atlasi,
@@ -109,11 +116,12 @@ def _collect_all() -> tuple[list[list[dict[str, Any]]], list[dict[str, Any]], di
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="KPSS ilanlarını tara ve Telegram bildirimi gönder")
+    parser = argparse.ArgumentParser(description="KPSS ilanlarını tara ve Telegram / ntfy.sh bildirimi gönder")
     parser.add_argument("--out-dir", default="data", help="JSON çıktı klasörü (varsayılan: data)")
-    parser.add_argument("--dry-run", action="store_true", help="Dosya yazmadan ve Telegram göndermeden önizle")
-    parser.add_argument("--no-notify", action="store_true", help="JSON dosyalarını yaz ama Telegram gönderme")
+    parser.add_argument("--dry-run", action="store_true", help="Dosya yazmadan ve bildirim göndermeden önizle")
+    parser.add_argument("--no-notify", action="store_true", help="JSON dosyalarını yaz ama bildirim gönderme")
     parser.add_argument("--test-telegram", action="store_true", help="Yalnızca Telegram test mesajı gönder")
+    parser.add_argument("--test-ntfy", action="store_true", help="Yalnızca ntfy.sh test mesajı gönder")
     return parser.parse_args(argv)
 
 
@@ -121,15 +129,25 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    ntfy_topic = os.environ.get("NTFY_TOPIC", "").strip()
+    ntfy_server = os.environ.get("NTFY_SERVER", "").strip() or DEFAULT_NTFY_SERVER
     site_url = os.environ.get("SITE_URL", "").strip()
-    tg_filter = os.environ.get("TELEGRAM_FILTRE", "").strip()
+    notify_filter = (os.environ.get("BILDIRIM_FILTRE") or os.environ.get("TELEGRAM_FILTRE") or "").strip()
 
     if args.test_telegram:
         if not token or not chat_id:
             print("TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID tanımlı değil.", file=sys.stderr)
             return 1
         ok = send_test_message(token, chat_id, site_url=site_url)
-        print("Test bildirimi gönderildi." if ok else "Test bildirimi gönderilemedi.")
+        print("Telegram test bildirimi gönderildi." if ok else "Telegram test bildirimi gönderilemedi.")
+        return 0 if ok else 1
+
+    if args.test_ntfy:
+        if not ntfy_topic:
+            print("NTFY_TOPIC tanımlı değil.", file=sys.stderr)
+            return 1
+        ok = send_ntfy_test(ntfy_topic, site_url=site_url, server=ntfy_server)
+        print("ntfy.sh test bildirimi gönderildi." if ok else "ntfy.sh test bildirimi gönderilemedi.")
         return 0 if ok else 1
 
     out_dir = Path(args.out_dir)
@@ -167,18 +185,25 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     if is_first_run:
-        messages = [format_welcome_message(len(merged), kaynak_durumlari, site_url=site_url)]
+        tg_messages = [format_welcome_message(len(merged), kaynak_durumlari, site_url=site_url)]
+        w_title, w_body = format_ntfy_welcome(len(merged), kaynak_durumlari, site_url=site_url)
+        ntfy_messages = [{"title": w_title, "body": w_body, "click": site_url if site_url.isascii() else ""}]
     else:
-        filtered_new = filter_for_telegram(yeni_ilanlar, tg_filter)
-        if tg_filter:
-            print(f"[telegram] filtre '{tg_filter}' sonrası: {len(filtered_new)}/{len(yeni_ilanlar)} ilan")
-        messages = format_batch_messages(filtered_new, site_url=site_url)
+        filtered_new = filter_for_telegram(yeni_ilanlar, notify_filter)
+        if notify_filter:
+            print(f"[bildirim] filtre '{notify_filter}' sonrası: {len(filtered_new)}/{len(yeni_ilanlar)} ilan")
+        tg_messages = format_batch_messages(filtered_new, site_url=site_url)
+        ntfy_messages = format_ntfy_messages(filtered_new, site_url=site_url)
 
     if args.dry_run:
         print("\n=== DRY RUN TELEGRAM ÖNİZLEME ===")
-        for idx, msg in enumerate(messages, 1):
-            print(f"--- Mesaj {idx} ({len(msg)} karakter) ---")
+        for idx, msg in enumerate(tg_messages, 1):
+            print(f"--- Telegram Mesaj {idx} ({len(msg)} karakter) ---")
             print(msg)
+        print("\n=== DRY RUN NTFY ÖNİZLEME ===")
+        for idx, msg in enumerate(ntfy_messages, 1):
+            print(f"--- ntfy Mesaj {idx} | Title: {msg['title']} | Click: {msg['click']} ---")
+            print(msg["body"])
         return 0
 
     for item in merged:
@@ -190,18 +215,33 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[kayıt] {ilanlar_path} ve {gorulen_path} güncellendi.")
 
     if args.no_notify:
-        print("[telegram] --no-notify aktif, bildirim atlandı.")
+        print("[bildirim] --no-notify aktif, bildirimler atlandı.")
         return 0
 
-    if not token or not chat_id:
-        print("[telegram] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID tanımlı değil, bildirim atlandı.")
-        return 0
+    if token and chat_id:
+        tg_sent = 0
+        for msg in tg_messages:
+            if send_telegram_message(token, chat_id, msg):
+                tg_sent += 1
+        print(f"[telegram] {tg_sent}/{len(tg_messages)} mesaj gönderildi.")
+    else:
+        print("[telegram] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID tanımlı değil, atlandı.")
 
-    sent = 0
-    for msg in messages:
-        if send_telegram_message(token, chat_id, msg):
-            sent += 1
-    print(f"[telegram] {sent}/{len(messages)} mesaj gönderildi.")
+    if ntfy_topic:
+        ntfy_sent = 0
+        for msg in ntfy_messages:
+            if send_ntfy_message(
+                topic=ntfy_topic,
+                title=msg["title"],
+                body=msg["body"],
+                click=msg["click"],
+                server=ntfy_server,
+            ):
+                ntfy_sent += 1
+        print(f"[ntfy] {ntfy_sent}/{len(ntfy_messages)} mesaj gönderildi.")
+    else:
+        print("[ntfy] NTFY_TOPIC tanımlı değil, atlandı.")
+
     return 0
 
 

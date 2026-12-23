@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import unittest
 
+from scraper.ntfy_notifier import format_ntfy_messages, format_ntfy_welcome
 from scraper.sources import (
     merge_listings,
     parse_csb_yerel_html,
@@ -280,6 +281,41 @@ class TelegramNotifierTests(unittest.TestCase):
         filtered = filter_for_telegram(items, "zabita, iskur")
         self.assertEqual(len(filtered), 1)
         self.assertEqual(filtered[0]["kurum"], "İBB")
+
+
+class NtfyNotifierTests(unittest.TestCase):
+    def test_ntfy_welcome_message(self) -> None:
+        title, body = format_ntfy_welcome(
+            50,
+            {"Kariyer Kapısı": {"durum": "ok", "adet": 30}, "Kamu İlan": {"durum": "engelli_yurtdisi", "adet": 0}},
+            site_url="https://example.github.io/kpss-ilan-takip/",
+        )
+        self.assertTrue(title.isascii())
+        self.assertIn("50 güncel ilan", body)
+        self.assertIn("yurt dışı erişim kısıtlı", body)
+        self.assertIn("https://example.github.io/kpss-ilan-takip/", body)
+
+    def test_ntfy_messages_cap_overflow_and_ascii_titles(self) -> None:
+        items = [
+            {
+                "kurum": f"ÇŞB Şanlıurfa İl Müdürlüğü İŞKUR ÖĞÜT-{i}",
+                "baslik": f"Sürekli İşçi Alım İlanı {i}",
+                "kategori": "İşçi / İŞKUR",
+                "kaynak": "İŞKUR",
+                "sonBasvuru": "2026-12-30",
+                "kontenjan": 10 + i,
+                "link": f"https://kariyerkapisi.gov.tr/IlanDetay?i={i}",
+            }
+            for i in range(8)
+        ]
+        msgs = format_ntfy_messages(items, site_url="https://example.github.io/kpss/", max_items=5)
+        self.assertEqual(len(msgs), 6)
+        for msg in msgs:
+            # Header must remain strictly ASCII to prevent http.client UnicodeEncodeError.
+            msg["title"].encode("ascii")
+            msg["click"].encode("ascii")
+        self.assertIn("3 yeni KPSS ilanı daha", msgs[-1]["body"])
+        self.assertEqual(msgs[-1]["click"], "https://example.github.io/kpss/")
 
 
 if __name__ == "__main__":

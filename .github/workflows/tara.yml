@@ -10,6 +10,11 @@ on:
         required: false
         default: false
         type: boolean
+      test_ntfy:
+        description: "Yalnızca ntfy.sh test bildirimi gönder"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -26,7 +31,10 @@ jobs:
       TZ: Europe/Istanbul
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_SERVER: ${{ vars.NTFY_SERVER }}
       SITE_URL: ${{ vars.SITE_URL }}
+      BILDIRIM_FILTRE: ${{ vars.BILDIRIM_FILTRE }}
       TELEGRAM_FILTRE: ${{ vars.TELEGRAM_FILTRE }}
 
     steps:
@@ -42,16 +50,20 @@ jobs:
         if: ${{ inputs.test_telegram == true }}
         run: python3 -m scraper.main --test-telegram
 
+      - name: ntfy.sh test bildirimi gönder
+        if: ${{ inputs.test_ntfy == true }}
+        run: python3 -m scraper.main --test-ntfy
+
       - name: Birim testlerini çalıştır
-        if: ${{ inputs.test_telegram != true }}
+        if: ${{ inputs.test_telegram != true && inputs.test_ntfy != true }}
         run: python3 -m unittest discover -s tests -v
 
       - name: İlanları tara ve bildir
-        if: ${{ inputs.test_telegram != true }}
+        if: ${{ inputs.test_telegram != true && inputs.test_ntfy != true }}
         run: python3 -m scraper.main
 
       - name: Veri dosyasını doğrula
-        if: ${{ inputs.test_telegram != true }}
+        if: ${{ inputs.test_telegram != true && inputs.test_ntfy != true }}
         run: |
           python3 - <<'EOF'
           import json, sys
@@ -64,7 +76,7 @@ jobs:
           EOF
 
       - name: Güncel ilan verisini kaydet
-        if: ${{ inputs.test_telegram != true }}
+        if: ${{ inputs.test_telegram != true && inputs.test_ntfy != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
