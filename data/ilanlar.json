@@ -1,10 +1,10 @@
 {
-  "guncelleme": "2026-12-24T08:51:52Z",
-  "toplam": 93,
+  "guncelleme": "2026-12-24T17:17:14Z",
+  "toplam": 94,
   "kaynakDurumlari": {
     "Kariyer Kapısı": {
       "durum": "ok",
-      "adet": 54,
+      "adet": 55,
       "resmi": true
     },
     "Yerel Yönetimler (ÇŞB)": {
@@ -208,6 +208,24 @@
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
+    },
+    {
+      "id": "eb8c7f414ef4",
+      "kurum": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü",
+      "baslik": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden Sözleşmeli Personel (4/B) Alım İlanı-24.12.2026",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-24",
+      "sonBasvuru": null,
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364",
+      "ozetLink": null,
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-24"
     },
     {
       "id": "e16f7f9e69fc",
