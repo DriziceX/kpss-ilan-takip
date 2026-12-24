@@ -1,10 +1,10 @@
 {
-  "guncelleme": "2026-12-24T00:22:11Z",
-  "toplam": 91,
+  "guncelleme": "2026-12-24T08:51:52Z",
+  "toplam": 93,
   "kaynakDurumlari": {
     "Kariyer Kapısı": {
       "durum": "ok",
-      "adet": 52,
+      "adet": 54,
       "resmi": true
     },
     "Yerel Yönetimler (ÇŞB)": {
@@ -24,7 +24,7 @@
     },
     "Kadro Atlası": {
       "durum": "ok",
-      "adet": 102,
+      "adet": 100,
       "resmi": false
     }
   },
@@ -138,6 +138,60 @@
       "ilkGorulme": "2026-12-23"
     },
     {
+      "id": "91c6be8a8dce",
+      "kurum": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+      "baslik": "Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+      "kategori": "Memur (A/B Grubu)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-24",
+      "sonBasvuru": "2026-12-31",
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=88db3d6e-8827-4688-aa8d-332879fe9549",
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/cevre-sehircilik-ve-iklim-degisikligi-bakanligi-2026-12-24-rg13288",
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-24"
+    },
+    {
+      "id": "a8e83960ad56",
+      "kurum": "Samsun Üniversitesi Rektörlüğü",
+      "baslik": "SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-24",
+      "sonBasvuru": "2027-01-07",
+      "kontenjan": 1,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d",
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/samsun-universitesi-2026-12-21-00fb26",
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-24"
+    },
+    {
+      "id": "21f8ce5dc3fb",
+      "kurum": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü",
+      "baslik": "Sözleşmeli Personel (4/B) Alım İlanı",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Resmî Gazete",
+      "resmi": false,
+      "toplayici": "Kadro Atlası",
+      "yayinTarihi": "2026-12-24",
+      "sonBasvuru": "2027-01-07",
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kadroatlasi.com.tr/ilan/ankara-haci-bayram-veli-universitesi-2026-12-24-rg13332",
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/ankara-haci-bayram-veli-universitesi-2026-12-24-rg13332",
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-24"
+    },
+    {
       "id": "653a8a2ade07",
       "kurum": "Kuzey Anadolu Kalkınma Ajansı",
       "baslik": "4 Uzman Personel Alımı",
@@ -148,27 +202,9 @@
       "yayinTarihi": "2026-12-24",
       "sonBasvuru": "2027-01-14",
       "kontenjan": 4,
-      "durum": "yakinda",
+      "durum": "acik",
       "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=4090b0da-b407-421a-945e-53d9400f3571",
       "ozetLink": "https://kadroatlasi.com.tr/ilan/kuzey-anadolu-kalkinma-ajansi-2026-12-16-4090b0",
-      "egitim": [],
-      "puanTurleri": [],
-      "ilkGorulme": "2026-12-23"
-    },
-    {
-      "id": "940af22a11dc",
-      "kurum": "Balıkesir Üniversitesi Rektörlüğü",
-      "baslik": "Sözleşmeli (4/B) Personel Alım İlanı",
-      "kategori": "Sözleşmeli (4/B)",
-      "kaynak": "Resmî Gazete",
-      "resmi": false,
-      "toplayici": "Kadro Atlası",
-      "yayinTarihi": "2026-12-23",
-      "sonBasvuru": "2027-01-06",
-      "kontenjan": 2,
-      "durum": "acik",
-      "link": "https://kadroatlasi.com.tr/ilan/balikesir-universitesi-2026-12-23-rg13217",
-      "ozetLink": "https://kadroatlasi.com.tr/ilan/balikesir-universitesi-2026-12-23-rg13217",
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
@@ -182,11 +218,11 @@
       "resmi": true,
       "toplayici": null,
       "yayinTarihi": "2026-12-23",
-      "sonBasvuru": null,
-      "kontenjan": null,
+      "sonBasvuru": "2027-01-06",
+      "kontenjan": 2,
       "durum": "acik",
       "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=77de54d9-3a42-4d02-95f7-5d843fba5a11",
-      "ozetLink": null,
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/balikesir-universitesi-2026-12-21-77de54",
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
