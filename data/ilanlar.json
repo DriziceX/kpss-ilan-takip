@@ -1,10 +1,10 @@
 {
-  "guncelleme": "2026-12-25T05:59:27Z",
-  "toplam": 83,
+  "guncelleme": "2026-12-25T13:45:32Z",
+  "toplam": 86,
   "kaynakDurumlari": {
     "Kariyer Kapısı": {
       "durum": "ok",
-      "adet": 42,
+      "adet": 44,
       "resmi": true
     },
     "Yerel Yönetimler (ÇŞB)": {
@@ -48,6 +48,24 @@
       "ilkGorulme": "2026-12-23"
     },
     {
+      "id": "623e5dc6754c",
+      "kurum": "Tekirdağ Büyükşehir Belediye Başkanlığı",
+      "baslik": "İlk Defa Atanmak üzere Memur Alım İlanı",
+      "kategori": "Belediye",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2027-02-01",
+      "sonBasvuru": null,
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=222e49ae-d762-4b37-85ee-3c06c9487059",
+      "ozetLink": null,
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-25"
+    },
+    {
       "id": "802e9c3ecdb3",
       "kurum": "İpekyolu Kalkınma Ajansı (İKA)",
       "baslik": "İpekyolu Kalkınma Ajansı-Personel Alım İlanı",
@@ -82,6 +100,42 @@
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
+    },
+    {
+      "id": "f19d1ad3b7dc",
+      "kurum": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü",
+      "baslik": "DHMİ - Stajyer Hava Trafik Kontrolörü ve Asistan Hava Trafik Kontrolörü Alım İlanı (Aralık 2026)",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-30",
+      "sonBasvuru": null,
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=e158058d-46df-47ab-9964-82895bb858f9",
+      "ozetLink": null,
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-25"
+    },
+    {
+      "id": "76046b38660b",
+      "kurum": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü",
+      "baslik": "Arff Memuru Alım İlanı (2026)",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-30",
+      "sonBasvuru": null,
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=e2d24671-a4dc-414a-9e13-b3d048d1c770",
+      "ozetLink": null,
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-25"
     },
     {
       "id": "6ced540ccf1c",
@@ -156,6 +210,24 @@
       "ilkGorulme": "2026-12-25"
     },
     {
+      "id": "05d7b147ec0c",
+      "kurum": "Şırnak Üniversitesi Rektörlüğü",
+      "baslik": "Sözleşmeli (657 S.k. 4/B) Personel Alım İlanı",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2026-12-25",
+      "sonBasvuru": "2027-01-11",
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=2f53c74a-2c45-4002-9d62-4c7a08b8bfff",
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/sirnak-universitesi-2026-12-25-rg13349",
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-25"
+    },
+    {
       "id": "a25eca632dd7",
       "kurum": "Ankara Kalkınma Ajansı",
       "baslik": "Personel Alımı",
@@ -172,24 +244,6 @@
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
-    },
-    {
-      "id": "44e1d1f38e15",
-      "kurum": "Şırnak Üniversitesi Rektörlüğü",
-      "baslik": "Sözleşmeli (657 S.k. 4/B) Personel Alım İlanı",
-      "kategori": "Sözleşmeli (4/B)",
-      "kaynak": "Resmî Gazete",
-      "resmi": false,
-      "toplayici": "Kadro Atlası",
-      "yayinTarihi": "2026-12-25",
-      "sonBasvuru": "2027-01-11",
-      "kontenjan": null,
-      "durum": "acik",
-      "link": "https://kadroatlasi.com.tr/ilan/sirnak-universitesi-2026-12-25-rg13349",
-      "ozetLink": "https://kadroatlasi.com.tr/ilan/sirnak-universitesi-2026-12-25-rg13349",
-      "egitim": [],
-      "puanTurleri": [],
-      "ilkGorulme": "2026-12-25"
     },
     {
       "id": "6d013cc115fe",
@@ -930,40 +984,40 @@
       "ilkGorulme": "2026-12-23"
     },
     {
-      "id": "aae7ec350d59",
+      "id": "3b72b32eeb95",
       "kurum": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğü",
       "baslik": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğü’nden Sözleşmeli Personel (657 Sayılı Kanunun 4/B Maddesi) Alım İlanı- Psikolog (Rektörlük)",
       "kategori": "Sözleşmeli (4/B)",
       "kaynak": "Kariyer Kapısı",
-      "resmi": true,
-      "toplayici": null,
+      "resmi": false,
+      "toplayici": "Kadro Atlası",
       "yayinTarihi": "2026-12-11",
       "sonBasvuru": "2026-12-25",
       "kontenjan": 2,
       "durum": "son-gunler",
-      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=01f35120-635f-49f9-9d46-3dc18e983087",
+      "link": "https://kadroatlasi.com.tr/ilan/canakkale-onsekiz-mart-universitesi-2026-12-11-01f351",
       "ozetLink": "https://kadroatlasi.com.tr/ilan/canakkale-onsekiz-mart-universitesi-2026-12-11-01f351",
       "egitim": [],
       "puanTurleri": [],
-      "ilkGorulme": "2026-12-23"
+      "ilkGorulme": "2026-12-25"
     },
     {
-      "id": "c9b3e7c39b76",
+      "id": "d8a692d9a8b9",
       "kurum": "Marmara Üniversitesi Rektörlüğü",
       "baslik": "Sözleşmeli Personel Alımı İlanı (11.12.2026)",
       "kategori": "Sözleşmeli (4/B)",
       "kaynak": "Kariyer Kapısı",
-      "resmi": true,
-      "toplayici": null,
+      "resmi": false,
+      "toplayici": "Kadro Atlası",
       "yayinTarihi": "2026-12-11",
       "sonBasvuru": "2026-12-25",
       "kontenjan": 3,
       "durum": "son-gunler",
-      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18",
+      "link": "https://kadroatlasi.com.tr/ilan/marmara-universitesi-2026-12-11-a2f919",
       "ozetLink": "https://kadroatlasi.com.tr/ilan/marmara-universitesi-2026-12-11-a2f919",
       "egitim": [],
       "puanTurleri": [],
-      "ilkGorulme": "2026-12-23"
+      "ilkGorulme": "2026-12-25"
     },
     {
       "id": "2bf3595170e8",
