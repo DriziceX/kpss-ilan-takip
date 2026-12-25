@@ -1,10 +1,10 @@
 {
-  "guncelleme": "2026-12-25T13:45:32Z",
+  "guncelleme": "2026-12-25T19:51:43Z",
   "toplam": 86,
   "kaynakDurumlari": {
     "Kariyer Kapısı": {
       "durum": "ok",
-      "adet": 44,
+      "adet": 43,
       "resmi": true
     },
     "Yerel Yönetimler (ÇŞB)": {
@@ -1182,22 +1182,22 @@
       "ilkGorulme": "2026-12-23"
     },
     {
-      "id": "d237a382e477",
+      "id": "d7705d25fba0",
       "kurum": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı",
       "baslik": "Alan Uzmanı Alım İlanı 2026",
       "kategori": "Sözleşmeli (4/B)",
       "kaynak": "Kariyer Kapısı",
-      "resmi": true,
-      "toplayici": null,
-      "yayinTarihi": "2026-12-02",
+      "resmi": false,
+      "toplayici": "Kadro Atlası",
+      "yayinTarihi": "2026-12-01",
       "sonBasvuru": "2026-12-25",
       "kontenjan": 11,
       "durum": "son-gunler",
-      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c",
+      "link": "https://kadroatlasi.com.tr/ilan/yurtdisi-turkler-ve-akraba-topluluklar-2026-12-01-69b5a5",
       "ozetLink": "https://kadroatlasi.com.tr/ilan/yurtdisi-turkler-ve-akraba-topluluklar-2026-12-01-69b5a5",
       "egitim": [],
       "puanTurleri": [],
-      "ilkGorulme": "2026-12-23"
+      "ilkGorulme": "2026-12-25"
     },
     {
       "id": "5b4580e552e4",
