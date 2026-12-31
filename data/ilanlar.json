@@ -1,6 +1,6 @@
 {
-  "guncelleme": "2026-12-31T09:26:08Z",
-  "toplam": 116,
+  "guncelleme": "2026-12-31T17:55:39Z",
+  "toplam": 117,
   "kaynakDurumlari": {
     "Kariyer Kapısı": {
       "durum": "ok",
@@ -64,6 +64,24 @@
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-25"
+    },
+    {
+      "id": "7ea425be5e27",
+      "kurum": "Güney Ege Kalkınma Ajansı (Geka)",
+      "baslik": "Personel Alım İlanı (3 Uzman Personel)",
+      "kategori": "Sözleşmeli (4/B)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": true,
+      "toplayici": null,
+      "yayinTarihi": "2027-02-01",
+      "sonBasvuru": null,
+      "kontenjan": null,
+      "durum": "acik",
+      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=78105b9d-f548-4dde-bf4d-d7e591f7a8d2",
+      "ozetLink": null,
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-31"
     },
     {
       "id": "dd7e85d2296b",
@@ -1668,24 +1686,6 @@
       "ilkGorulme": "2026-12-23"
     },
     {
-      "id": "7a8b8b29548b",
-      "kurum": "Tarım ve Orman Bakanlığı",
-      "baslik": "Tarım ve Orman Uzman Yardımcılığı Yarışma Sınav İlanı",
-      "kategori": "Memur (A/B Grubu)",
-      "kaynak": "Kariyer Kapısı",
-      "resmi": true,
-      "toplayici": null,
-      "yayinTarihi": "2026-12-14",
-      "sonBasvuru": "2026-12-31",
-      "kontenjan": 24,
-      "durum": "son-gunler",
-      "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa",
-      "ozetLink": "https://kadroatlasi.com.tr/ilan/tarim-ve-orman-bakanligi-2026-12-07-0c3619",
-      "egitim": [],
-      "puanTurleri": [],
-      "ilkGorulme": "2026-12-23"
-    },
-    {
       "id": "ef934ab55ada",
       "kurum": "Niğde İli Bozköy Belediye Başkanlığı",
       "baslik": "Alım İlanı",
@@ -1774,6 +1774,24 @@
       "egitim": [],
       "puanTurleri": [],
       "ilkGorulme": "2026-12-23"
+    },
+    {
+      "id": "72d6c51bf938",
+      "kurum": "Tarım ve Orman Bakanlığı",
+      "baslik": "Tarım ve Orman Uzman Yardımcılığı Yarışma Sınav İlanı",
+      "kategori": "Memur (A/B Grubu)",
+      "kaynak": "Kariyer Kapısı",
+      "resmi": false,
+      "toplayici": "Kadro Atlası",
+      "yayinTarihi": "2026-12-07",
+      "sonBasvuru": "2026-12-31",
+      "kontenjan": 24,
+      "durum": "son-gunler",
+      "link": "https://kadroatlasi.com.tr/ilan/tarim-ve-orman-bakanligi-2026-12-07-0c3619",
+      "ozetLink": "https://kadroatlasi.com.tr/ilan/tarim-ve-orman-bakanligi-2026-12-07-0c3619",
+      "egitim": [],
+      "puanTurleri": [],
+      "ilkGorulme": "2026-12-31"
     },
     {
       "id": "e650532e6e6b",
